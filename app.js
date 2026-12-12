@@ -8,6 +8,8 @@ openRequest.onerror = () => tell('Local storage is unavailable. Open the app in 
 openRequest.onsuccess = async () => {
   db = openRequest.result;
   await refresh();
+  if(location.hash === "#new") edit();
+  if(location.hash.startsWith("#record=")){const item=rows.find(row=>row.id===decodeURIComponent(location.hash.slice(8))); if(item) edit(item);}
 };
 function refresh() {
   return new Promise((resolve,reject) => {
